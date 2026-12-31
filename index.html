@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Field Notes</title>
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23171916'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='38' font-weight='700' fill='%23f4f1ea'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page: #f4f1ea;
+      --surface: #fffefa;
+      --ink: #171916;
+      --muted: #77796f;
+      --line: rgba(23, 25, 22, .1);
+      --accent: #225e4a;
+      --header-height: 104px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: var(--page);
+      color: var(--ink);
+      font: 500 16px/1.55 "DM Sans", system-ui, sans-serif;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+
+    .header {
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      height: var(--header-height);
+      background: rgba(244, 241, 234, .88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+      padding: max(12px, env(safe-area-inset-top)) 22px 10px;
+      transition: transform .35s ease;
+    }
+    .header-top {
+      max-width: 1160px;
+      margin: 0 auto 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 36px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font: 800 18px/1 "Manrope", sans-serif;
+      letter-spacing: -.5px;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--page);
+      font-size: 14px;
+    }
+    .header-actions { display: flex; gap: 6px; }
+    .icon-button {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+    }
+    .icon-button:hover { background: rgba(23,25,22,.07); }
+    .icon-button svg { width: 20px; height: 20px; }
+
+    .filters {
+      max-width: 1160px;
+      height: 38px;
+      margin: 0 auto;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter {
+      flex: none;
+      height: 34px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .filter.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--page);
+    }
+
+    main {
+      height: 100%;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      overscroll-behavior-y: contain;
+    }
+    .card {
+      height: 100%;
+      min-height: 520px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: grid;
+      place-items: center;
+      padding: calc(var(--header-height) + 24px) 22px 36px;
+      position: relative;
+    }
+    .card-inner {
+      width: min(720px, 100%);
+      min-height: 390px;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      align-items: center;
+      gap: 44px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 44px;
+      box-shadow: 0 22px 60px rgba(48, 43, 31, .09);
+      transform: translateY(12px);
+      opacity: 0;
+      transition: transform .55s cubic-bezier(.2,.75,.25,1), opacity .55s ease;
+    }
+    .card.visible .card-inner { transform: translateY(0); opacity: 1; }
+    .card-art {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--art);
+      color: var(--art-ink);
+      font-size: 68px;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+    }
+    .card-copy { min-width: 0; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 {
+      margin: 0 0 16px;
+      max-width: 11em;
+      font: 800 clamp(34px, 5vw, 58px)/1.02 "Manrope", sans-serif;
+      letter-spacing: -2.5px;
+      text-wrap: balance;
+    }
+    .fact {
+      max-width: 34em;
+      margin: 0;
+      color: #55584f;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.55;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .save {
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .save.saved { background: var(--ink); color: var(--page); }
+    .save svg { width: 15px; height: 15px; }
+    .more {
+      height: 38px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .more:hover { color: var(--ink); }
+    .detail-dialog {
+      width: min(620px, calc(100vw - 24px));
+      max-height: calc(100vh - 48px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0;
+      box-shadow: 0 30px 90px rgba(23, 25, 22, .24);
+    }
+    .detail-dialog::backdrop { background: rgba(23, 25, 22, .38); backdrop-filter: blur(8px); }
+    .detail-wrap { padding: 34px; }
+    .detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .detail-close {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+    }
+    .detail-dialog h2 {
+      margin: 8px 0 18px;
+      max-width: 10em;
+      font: 800 clamp(28px, 6vw, 44px)/1.05 "Manrope", sans-serif;
+      letter-spacing: -1.8px;
+    }
+    .detail-dialog p { margin: 0 0 14px; color: #55584f; font-size: 17px; }
+    .detail-dialog p:last-child { margin-bottom: 0; }
+    .index {
+      position: absolute;
+      right: 28px;
+      bottom: 22px;
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .loading {
+      height: 180px;
+      display: grid;
+      place-items: center;
+      scroll-snap-align: end;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .loading::before {
+      content: "";
+      width: 24px;
+      height: 24px;
+      margin-right: 8px;
+      border: 2px solid var(--line);
+      border-top-color: var(--ink);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      z-index: 30;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 20px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--page);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    @media (max-width: 680px) {
+      :root { --header-height: 98px; }
+      .header { padding-left: 14px; padding-right: 14px; }
+      .card { padding: calc(var(--header-height) + 16px) 12px 18px; min-height: 500px; }
+      .card-inner {
+        min-height: 430px;
+        grid-template-columns: 1fr;
+        align-content: center;
+        justify-items: start;
+        gap: 20px;
+        border-radius: 22px;
+        padding: 28px 24px 26px;
+      }
+      .card-art { width: 92px; height: 92px; font-size: 44px; }
+      h1 { letter-spacing: -1.8px; }
+      .fact { font-size: 17px; }
+      .index { right: 18px; bottom: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main { scroll-behavior: auto; }
+      .card-inner { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand"><span class="brand-mark">F</span> Field Notes</div>
+      <div class="header-actions">
+        <button class="icon-button" id="savedTop" aria-label="Show saved notes" title="Saved notes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="filters" id="filters" aria-label="Topics"></nav>
+  </header>
+  <main id="feed" aria-live="polite"></main>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="detail-wrap">
+      <div class="detail-top">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="detailTopic">Field Note</span></div>
+          <h2 id="detailTitle"></h2>
+        </div>
+        <button class="detail-close" id="detailClose" aria-label="Close details">×</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </dialog>
+
+  <script>
+    const topics = {
+      all: "For you", money: "Money", survival: "Survival", nature: "Nature",
+      science: "Science", world: "The world", health: "Health", tech: "Technology",
+      history: "History", space: "Space", food: "Food", skills: "How-to", saved: "Saved"
+    };
+    const palette = [
+      ["#ddebdc", "#2f5d3d"], ["#f5dfc2", "#704b25"], ["#dce4f6", "#40567c"],
+      ["#ead9ef", "#67456d"], ["#f1d7d5", "#7a4945"], ["#d4ebe7", "#3d6963"]
+    ];
+
+    const cards = [
+      ["money","The hidden cost of interest","Interest means the cost of today is spread across tomorrow. A loan with a low monthly payment can still cost far more overall if the repayment period is long.","%"],
+      ["world","The Earth is mostly not land","Only about 29% of Earth’s surface is land. The rest is ocean, which also stores most of the planet’s heat.","◉"],
+      ["survival","Find north with an analogue watch","In the northern hemisphere, point the hour hand at the sun and bisect the angle to 12 o’clock. In the southern hemisphere, point 12 at the sun and bisect toward the hour hand.","N"],
+      ["nature","Mushrooms are not plants","Fungi are a separate kingdom of life. They feed by releasing enzymes and absorbing nutrients rather than making food through photosynthesis.","🍄"],
+      ["science","Light has a speed limit","In a vacuum, light travels at about 299,792 kilometres per second. It slows when passing through matter such as glass or water.","→"],
+      ["health","Sleep protects memory","During sleep, the brain strengthens useful memories and clears some metabolic waste. Most adults feel and function better with roughly 7–9 hours.","◒"],
+      ["tech","Data is more than ones and zeroes","Every colour, song, photograph and sentence becomes data through agreed codes. Compression removes or predicts patterns to make those codes smaller.","01"],
+      ["history","The oldest known writing","Early Mesopotamian cuneiform developed about 5,000 years ago. It began as a system for accounting before becoming a tool for writing language.","≋"],
+      ["space","A day on Venus","Venus rotates so slowly that one turn takes about 243 Earth days—longer than its 225-day journey around the Sun.","♀"],
+      ["food","Salt changes more than taste","Salt affects moisture, texture and chemical reactions in food. A pinch can make sweetness brighter without making a dish taste obviously salty.","•"],
+      ["skills","The fastest way to check an idea","Close the source and explain the idea from memory. The gaps you find are more useful than rereading the sentence repeatedly.","↺"],
+      ["nature","A group of crows is a murder","English has many colourful collective nouns, but most are rarely used in ordinary life. “Flock” is also perfectly correct for crows.","⌁"],
+      ["science","Your bones are living tissue","Bone constantly rebuilds itself through the work of specialised cells. Healthy loading, food and hormones all influence that process.","✣"],
+      ["world","One language, many worlds","There are roughly 7,000 languages spoken today. Around half may become seriously endangered without concerted revitalisation efforts.","A"],
+      ["money","Time is part of every price","A $100 purchase can cost more than $100 if saving the money for two years would have earned interest or helped avoid debt.","$"],
+      ["history","Napoleon was not especially short","He was about average for a French man of his time. The “short Napoleon” legend grew through propaganda and confusion over different measurement units.","!"],
+      ["survival","The safest plan has three parts","Tell someone where you are going, carry the supplies for the conditions, and turn back before a problem grows. Preparation beats improvisation.","3"],
+      ["tech","Wi-Fi uses invisible waves","Your router sends and receives data on radio frequencies. Walls, distance and interference can weaken the signal before they affect your internet provider.",")))"],
+      ["space","Black holes are not cosmic vacuums","A black hole strongly pulls nearby objects, but from far away it behaves much like any other mass of the same size.","●"],
+      ["food","Bread dough needs time","Resting gives gluten time to align and lets flavour compounds develop. Longer fermentation can make bread more aromatic and easier to digest for some people.","◒"],
+      ["skills","A five-minute version is a start","When a task feels huge, define the smallest meaningful version you can finish in five minutes. Starting often reduces the size of the problem.","5"],
+      ["nature","Octopuses have blue blood","Their blood uses a copper-based protein called haemocyanin to carry oxygen, giving it a blue colour instead of red.","♣"],
+      ["world","Antarctica is a desert","It is the driest continent despite containing most of the world’s freshwater in ice. Very little precipitation falls across its interior.","*"],
+      ["science","Atoms are mostly empty space","An atom’s nucleus holds nearly all its mass, while tiny electrons occupy the surrounding probability cloud. “Solid” objects feel solid because forces resist compression.","○"],
+      ["health","Your heart is a self-renewing rhythm","The heartbeat begins with electrical activity in the heart itself, then spreads to the rest of the muscle so it contracts in a coordinated sequence.","♥"],
+      ["money","Inflation changes what cash is worth","At 3% inflation, $100 of buying power falls to roughly $97 after one year. Investments can grow, but their actual return is never guaranteed.","↘"],
+      ["history","The colour purple was once expensive","Making vivid purple from sea snails required thousands of creatures and enormous labour, making it a status symbol in parts of the ancient world.","◆"],
+      ["survival","In heat, slow the water loss","Reduce activity, seek shade and replace fluids steadily. Dizziness, confusion or lack of sweating are warning signs that need urgent help.","H"],
+      ["tech","Two-factor authentication adds a hurdle","A second factor makes a stolen password much less useful. A device prompt or security key is usually stronger than a text message code.","2"],
+      ["space","The Sun is 8 light-minutes away","Sunlight reaches Earth in about 8 minutes and 20 seconds. We always see the Sun as it looked minutes earlier.","☀"]
+    ];
+
+    const detailsByTitle = {
+      "The hidden cost of interest": [
+        "A loan is a trade: you receive money now and repay it plus interest later. The amount of interest depends on the rate, the balance and how quickly principal is repaid.",
+        "Monthly payments can hide the full cost. Comparing the total repayable amount and loan term makes a lower payment easier to judge fairly."
+      ],
+      "The Earth is mostly not land": [
+        "The ocean covers about 71% of Earth’s surface and contains about 97% of its liquid water.",
+        "Ocean currents and ocean heat strongly influence weather, climate and the conditions experienced on land."
+      ],
+      "Find north with an analogue watch": [
+        "This is a directional estimate, not a replacement for a map or compass. It works best in strong sunlight and becomes less reliable near the poles or in unfamiliar terrain.",
+        "Before relying on it, confirm the time zone and whether daylight saving time is in effect."
+      ],
+      "Mushrooms are not plants": [
+        "Fungi are closer to animals than to plants in their evolutionary relationships. Unlike plants, they do not make energy through photosynthesis.",
+        "A mushroom is usually only the visible reproductive structure of a much larger organism that may spread underground or inside wood."
+      ],
+      "Light has a speed limit": [
+        "Nothing with information or rest mass can travel faster than light through a vacuum.",
+        "Light slows in materials because its electromagnetic field interacts continuously with atoms. The apparent speed is lower even though each photon still travels locally at the vacuum speed."
+      ],
+      "Sleep protects memory": [
+        "Sleep is an active state in which the brain reorganises recent experience and stabilises some memories.",
+        "Needs vary by age and individual health. Consistent timing, sufficient duration and good sleep quality all matter."
+      ],
+      "Octopuses have blue blood": [
+        "Haemocyanin carries oxygen by binding it to copper rather than iron. It can work well in cold, low-oxygen seawater.",
+        "Blue blood is one reason octopuses are physiologically different from vertebrates, but it does not mean their blood is “less effective” in every environment."
+      ],
+      "A day on Venus": [
+        "Venus rotates in the opposite direction to most planets, so the Sun appears to rise in the west.",
+        "Its very slow rotation and thick atmosphere create unusually extreme and uniform surface conditions."
+      ]
+    };
+
+    let saved = new Set();
+    try { saved = new Set(JSON.parse(localStorage.getItem("field-notes-saved") || "[]")); } catch (_) {}
+    let activeTopic = "all";
+    let poolIndex = 0;
+    let cardCount = 0;
+    let loading = false;
+
+    const feed = document.getElementById("feed");
+    const filters = document.getElementById("filters");
+    const toast = document.getElementById("toast");
+    const detailDialog = document.getElementById("detailDialog");
+    const detailTopic = document.getElementById("detailTopic");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailBody = document.getElementById("detailBody");
+
+    function topicCards() {
+      if (activeTopic === "saved") return cards.filter(card => saved.has(card[1]));
+      if (activeTopic === "all") return cards;
+      return cards.filter(card => card[0] === activeTopic);
+    }
+
+    function detailFor(card) {
+      if (detailsByTitle[card[1]]) return detailsByTitle[card[1]];
+      const topic = topics[card[0]].toLowerCase();
+      return [
+        `${card[2]} This idea is one useful piece of a much larger ${topic} topic.`,
+        "Keep the wider context in mind: numbers, methods and real-world systems can vary by place and situation."
+      ];
+    }
+
+    function openDetails(card) {
+      detailTopic.textContent = topics[card[0]];
+      detailTitle.textContent = card[1];
+      detailBody.replaceChildren(...detailFor(card).map(text => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        return paragraph;
+      }));
+      detailDialog.showModal();
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function bookmark(card) {
+      if (saved.has(card[1])) {
+        saved.delete(card[1]);
+        showToast("Removed from saved");
+      } else {
+        saved.add(card[1]);
+        showToast("Saved for later");
+      }
+      localStorage.setItem("field-notes-saved", JSON.stringify([...saved]));
+      if (activeTopic === "saved") render(true);
+      else document.querySelectorAll(".save").forEach(button => {
+        if (button.dataset.title === card[1]) updateSaveButton(button);
+      });
+    }
+
+    function updateSaveButton(button) {
+      const isSaved = saved.has(button.dataset.title);
+      button.classList.toggle("saved", isSaved);
+      button.setAttribute("aria-pressed", String(isSaved));
+      button.innerHTML = `<svg viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg><span>${isSaved ? "Saved" : "Save"}</span>`;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.classList.toggle("visible", entry.isIntersecting));
+    }, { threshold: .55 });
+
+    const batchObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting) && !loading) appendBatch();
+    }, { root: feed, rootMargin: "500px 0px" });
+
+    function makeCard(card, position) {
+      const [topic, title, fact, icon] = card;
+      const colors = palette[position % palette.length];
+      const article = document.createElement("article");
+      article.className = "card";
+      article.innerHTML = `
+        <div class="card-inner" style="--art:${colors[0]};--art-ink:${colors[1]}">
+          <div class="card-art" aria-hidden="true">${icon}</div>
+          <div class="card-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>${topics[topic]}</div>
+            <h1>${title}</h1>
+            <p class="fact">${fact}</p>
+            <div class="card-footer">
+              <button class="save" data-title="${title.replaceAll('"',"&quot;")}" aria-label="Save ${title}">
+                <span>Save</span>
+              </button>
+              <button class="more" aria-label="More information about ${title}">More info</button>
+            </div>
+          </div>
+        </div>
+        <span class="index">${String(position + 1).padStart(2,"0")}</span>`;
+      const button = article.querySelector(".save");
+      button.dataset.title = title;
+      updateSaveButton(button);
+      button.addEventListener("click", () => bookmark(card));
+      article.querySelector(".more").addEventListener("click", () => openDetails(card));
+      observer.observe(article);
+      return article;
+    }
+
+    function appendBatch() {
+      const source = topicCards();
+      if (!source.length) return;
+      loading = true;
+      const loader = document.querySelector(".loading");
+      if (loader) feed.removeChild(loader);
+
+      const start = poolIndex;
+      for (let i = 0; i < 6; i++) {
+        const card = source[(poolIndex + i) % source.length];
+        feed.appendChild(makeCard(card, cardCount++));
+      }
+      poolIndex = (start + 6) % Math.max(1, source.length);
+
+      const loadingRow = document.createElement("div");
+      loadingRow.className = "loading";
+      loadingRow.setAttribute("aria-label", "Loading more notes");
+      feed.appendChild(loadingRow);
+      batchObserver.observe(loadingRow);
+      loading = false;
+    }
+
+    function render(reset = false) {
+      activeTopic = activeTopic;
+      feed.innerHTML = "";
+      cardCount = 0;
+      poolIndex = 0;
+      loading = false;
+      if (reset) feed.scrollTop = 0;
+      appendBatch();
+      if (activeTopic === "saved" && saved.size === 0) {
+        feed.innerHTML = "";
+        const empty = document.createElement("article");
+        empty.className = "card";
+        empty.innerHTML = `<div class="card-inner"><div class="card-art" aria-hidden="true">☆</div><div class="card-copy"><div class="eyebrow"><span class="eyebrow-dot"></span>Saved</div><h1>Keep a note for later</h1><p class="fact">Tap Save on any card and it will stay here on this device.</p></div></div>`;
+        feed.appendChild(empty);
+      }
+    }
+
+    Object.entries(topics).forEach(([key, label]) => {
+      const button = document.createElement("button");
+      button.className = "filter";
+      button.textContent = label;
+      button.dataset.topic = key;
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        activeTopic = key;
+        document.querySelectorAll(".filter").forEach(item => {
+          item.classList.toggle("active", item === button);
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        render(true);
+      });
+      filters.appendChild(button);
+    });
+
+    document.querySelector('[data-topic="all"]').classList.add("active");
+    document.querySelector('[data-topic="all"]').setAttribute("aria-pressed","true");
+    document.getElementById("detailClose").addEventListener("click", () => detailDialog.close());
+    detailDialog.addEventListener("click", event => {
+      if (event.target === detailDialog) detailDialog.close();
+    });
+    document.getElementById("savedTop").addEventListener("click", () => {
+      document.querySelector('[data-topic="saved"]').click();
+      document.querySelector('[data-topic="saved"]').scrollIntoView({inline:"center", behavior:"smooth"});
+    });
+    render(true);
+  </script>
+</body>
+</html>
