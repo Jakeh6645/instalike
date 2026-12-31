@@ -343,7 +343,10 @@
     const topics = {
       all: "For you", money: "Money", survival: "Survival", nature: "Nature",
       science: "Science", world: "The world", health: "Health", tech: "Technology",
-      history: "History", space: "Space", food: "Food", skills: "How-to", saved: "Saved"
+      history: "History", space: "Space", food: "Food", skills: "Learn a skill",
+      psychology: "Psychology", culture: "Culture", environment: "Environment",
+      careers: "Work & careers", communication: "Communication", creativity: "Creativity",
+      geography: "Geography", civics: "Society", design: "Design", saved: "Saved"
     };
     const palette = [
       ["#ddebdc", "#2f5d3d"], ["#f5dfc2", "#704b25"], ["#dce4f6", "#40567c"],
@@ -380,7 +383,27 @@
       ["history","The colour purple was once expensive","Making vivid purple from sea snails required thousands of creatures and enormous labour, making it a status symbol in parts of the ancient world.","◆"],
       ["survival","In heat, slow the water loss","Reduce activity, seek shade and replace fluids steadily. Dizziness, confusion or lack of sweating are warning signs that need urgent help.","H"],
       ["tech","Two-factor authentication adds a hurdle","A second factor makes a stolen password much less useful. A device prompt or security key is usually stronger than a text message code.","2"],
-      ["space","The Sun is 8 light-minutes away","Sunlight reaches Earth in about 8 minutes and 20 seconds. We always see the Sun as it looked minutes earlier.","☀"]
+      ["space","The Sun is 8 light-minutes away","Sunlight reaches Earth in about 8 minutes and 20 seconds. We always see the Sun as it looked minutes earlier.","☀"],
+      ["skills","Learn to draw what you see","Start with simple shapes, compare proportions and practice light and shadow. Short, frequent sketches build observation faster than waiting for inspiration.","✎"],
+      ["skills","Practice a new language","Learn useful phrases, listen every day and try to recall words before checking them. Small conversations turn vocabulary into a skill.","文"],
+      ["skills","Get better at public speaking","Structure one clear idea, rehearse aloud and record a short practice run. Focus on being understood, then improve one thing at a time.","♫"],
+      ["skills","Build a useful writing habit","Write a rough first draft without editing. Then revise for one reader, one purpose and one clear next step.","¶"],
+      ["skills","Learn the basics of coding","Pick a tiny project, change one thing at a time and read the error messages. Making and fixing small programs is a practical way to learn.","{ }"],
+      ["skills","Cook without relying on a recipe","Practice knife safety, heat control and tasting as you go. Learn a few adaptable methods—roasting, sautéing and simmering—before memorising dishes.","⌁"],
+      ["skills","Make spreadsheets work for you","Start with a simple list, use clear column headings, then practice sorting, filtering and basic formulas on data you understand.","▦"],
+      ["skills","Take notes you can use later","Capture the main idea in your own words, mark questions and write a one-line summary after a lesson or meeting.","✧"],
+      ["skills","Learn to negotiate thoughtfully","Prepare what matters to you, ask open questions and listen for the other person’s needs. Look for options that improve the outcome for both sides.","↔"],
+      ["skills","Practice photography with your phone","Choose one subject, change your distance and angle, and notice where the light falls. Reviewing a set of photos helps you spot what works.","▣"],
+      ["skills","Get comfortable with mental math","Estimate first, break numbers into friendly chunks and check the result with a different method. Practice with everyday prices and quantities.","＋"],
+      ["psychology","Attention is a limited resource","Switching between tasks has a cost: your mind needs time to reorient. Grouping similar work can make focus easier.","◎"],
+      ["culture","Food carries family history","Recipes adapt as people move, ingredients change and generations add their own traditions. A dish can tell a story about place and identity.","♨"],
+      ["environment","Materials have a life after use","Repair, reuse and recycling can reduce waste, but they have different costs. Avoiding unnecessary material is often the simplest first step.","↻"],
+      ["careers","A portfolio shows your work","A few clear examples with context can show how you think and what you can do. Explain the problem, your contribution and what changed.","▤"],
+      ["communication","Listening is an active skill","Reflect the main point back in your own words and ask if you understood. It creates room to correct misunderstandings early.","◖"],
+      ["creativity","Constraints can help ideas grow","A small limit—like a timebox or a handful of materials—can turn a vague creative task into a solvable challenge.","✳"],
+      ["geography","Maps make choices visible","A map is a model: its scale, projection and labels shape what is easy to notice. Check the legend and source before drawing conclusions.","⌖"],
+      ["civics","Local decisions affect daily life","Councils and local governments often shape services such as roads, parks and waste collection. The exact responsibilities depend on where you live.","⌂"],
+      ["design","Good design reduces guesswork","Clear labels, predictable layouts and helpful feedback make tools easier to use. The best design often feels simple because the hard choices are hidden.","▣"]
     ];
 
     const detailsByTitle = {
@@ -415,6 +438,50 @@
       "A day on Venus": [
         "Venus rotates in the opposite direction to most planets, so the Sun appears to rise in the west.",
         "Its very slow rotation and thick atmosphere create unusually extreme and uniform surface conditions."
+      ],
+      "Learn to draw what you see": [
+        "Try a 10-minute practice: sketch a mug using only circles, cylinders and straight lines. Compare the height and width before adding details.",
+        "Next, squint to simplify the light and dark areas. Repeat with a different object tomorrow, and keep the sketches so you can notice progress."
+      ],
+      "Practice a new language": [
+        "Choose a goal such as ordering food or introducing yourself. Learn a few useful phrases, listen to native audio and repeat aloud.",
+        "Use spaced review: revisit new words after a day, a few days and a week. Try a short real conversation as soon as you can, and treat mistakes as feedback."
+      ],
+      "Get better at public speaking": [
+        "Build a one-minute talk with three parts: your main point, one example and a clear ending. Practice aloud rather than only reading silently.",
+        "Record yourself once, choose one improvement—such as slowing down—and try again. Gradually practice with a friendly listener before a bigger audience."
+      ],
+      "Build a useful writing habit": [
+        "Pick one reader and purpose, then write a rough 10-minute draft without stopping to polish. Put the main point near the beginning.",
+        "Revise in passes: first the structure, then clarity, then spelling. Read it aloud and remove anything that does not help the reader."
+      ],
+      "Learn the basics of coding": [
+        "Choose a beginner-friendly language and make a tiny project, like a number guessing game or a page that changes a greeting.",
+        "Work in small steps: predict what a change will do, run it, read any error and adjust. Keep a note of what you learned; avoid copying code you cannot explain."
+      ],
+      "Cook without relying on a recipe": [
+        "Start with a familiar ingredient and practice one method at a time, such as roasting vegetables. Learn how heat, time, salt and moisture change the result.",
+        "Taste as you go, change only one variable each attempt, and write down what worked. Follow reliable food-safety guidance for storage and cooking temperatures."
+      ],
+      "Make spreadsheets work for you": [
+        "Create a small table with one kind of information per column and clear headings. Practice sorting and filtering before adding formulas.",
+        "Learn one formula at a time, such as SUM or AVERAGE, and verify it against a hand-calculated example. Save a copy before making bigger changes."
+      ],
+      "Take notes you can use later": [
+        "During a lesson or meeting, capture key ideas and questions rather than every sentence. Use your own words so you process the meaning.",
+        "Soon afterward, close the source and write a short summary from memory. Add what you still need to check, then revisit the notes later."
+      ],
+      "Learn to negotiate thoughtfully": [
+        "Before a low-stakes conversation, write down what matters most to you, what you can be flexible about and what you want to understand from the other person.",
+        "Ask open questions, listen carefully and summarise what you heard. Suggest options and confirm any agreement clearly; practice should aim for fair, mutual understanding."
+      ],
+      "Practice photography with your phone": [
+        "Pick one subject and make several photos by changing only your distance, angle or light. Tap the screen to focus and notice how the background changes.",
+        "Choose your favourite and ask why it reads clearly. Practice one idea at a time—composition, light or timing—and review your photos without buying extra gear."
+      ],
+      "Get comfortable with mental math": [
+        "Estimate a result before calculating. For 19 × 6, for example, use 20 × 6 then subtract 6.",
+        "Practice with friendly everyday numbers, explain your steps aloud, and check with a second method or calculator. Accuracy matters more than speed."
       ]
     };
 
