@@ -285,14 +285,6 @@
     }
     .detail-dialog p { margin: 0 0 14px; color: var(--body-text); font-size: 17px; }
     .detail-dialog p:last-child { margin-bottom: 0; }
-    .index {
-      position: absolute;
-      right: 28px;
-      bottom: 22px;
-      color: var(--muted);
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-    }
     .loading {
       height: 180px;
       display: grid;
@@ -346,7 +338,6 @@
       .card-art { width: 92px; height: 92px; font-size: 44px; }
       h1 { letter-spacing: -1.8px; }
       .fact { font-size: 17px; }
-      .index { right: 18px; bottom: 12px; }
       .theme-picker { max-width: 108px; }
     }
     @media (max-width: 420px) {
@@ -663,8 +654,7 @@
               <button class="more" aria-label="More information about ${title}">More info</button>
             </div>
           </div>
-        </div>
-        <span class="index">${String(position + 1).padStart(2,"0")}</span>`;
+        </div>`;
       const button = article.querySelector(".save");
       button.dataset.title = title;
       updateSaveButton(button);
