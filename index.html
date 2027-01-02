@@ -208,6 +208,16 @@
       font-weight: 700;
     }
     .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .level {
+      margin-left: auto;
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: .7px;
+      white-space: nowrap;
+    }
     h1 {
       margin: 0 0 16px;
       max-width: 11em;
@@ -395,7 +405,11 @@
       history: "History", space: "Space", food: "Food", skills: "Learn a skill",
       psychology: "Psychology", culture: "Culture", environment: "Environment",
       careers: "Work & careers", communication: "Communication", creativity: "Creativity",
-      geography: "Geography", civics: "Society", design: "Design", saved: "Saved"
+      geography: "Geography", civics: "Society", design: "Design",
+      medicine: "Medicine", physics: "Physics", biology: "Biology", neuroscience: "Neuroscience",
+      statistics: "Statistics", chemistry: "Chemistry", earthscience: "Earth science",
+      economics: "Economics", computing: "Computer science", philosophy: "Philosophy",
+      deep: "Deep dives", saved: "Saved"
     };
     const palette = [
       ["#ddebdc", "#2f5d3d"], ["#f5dfc2", "#704b25"], ["#dce4f6", "#40567c"],
@@ -612,7 +626,107 @@
       ["design","Contrast can guide attention","Differences in size, colour or weight help separate important elements. Good contrast also supports readability, including for people with low vision.","◐"],
       ["design","Icons need labels when meaning is unclear","A familiar symbol can save space, but unfamiliar icons are easy to misread. Pairing an icon with a short label makes an action clearer.","⌑"],
       ["design","Consistent patterns reduce relearning","When similar controls behave similarly, people can transfer what they learned from one part of a product to another.","▦"],
-      ["design","Keyboard access is part of usable design","People should be able to reach interactive controls and understand focus using a keyboard. Visible focus helps show where an action will happen.","⌨"]
+      ["design","Keyboard access is part of usable design","People should be able to reach interactive controls and understand focus using a keyboard. Visible focus helps show where an action will happen.","⌨"],
+      ["medicine","Why a drug’s half-life matters","A drug’s half-life is the time required for its concentration in a specified compartment to fall by half. Repeated doses can accumulate when dosing intervals are short relative to elimination.","½","advanced"],
+      ["medicine","Bioavailability changes the dose that reaches circulation","Bioavailability is the fraction of an administered dose that reaches systemic circulation unchanged. Oral drugs may have lower bioavailability because of incomplete absorption and first-pass metabolism.","↗","advanced"],
+      ["medicine","A receptor agonist activates signaling","An agonist binds a receptor and produces a response; an antagonist binds without activating it and can block agonists. Their effects depend on receptor context and dose.","◉","advanced"],
+      ["medicine","Sensitivity and specificity answer different questions","Sensitivity is the fraction of people with a condition who test positive; specificity is the fraction without it who test negative. Neither alone gives the probability a positive result is correct.","±","advanced"],
+      ["medicine","Prevalence affects a positive test’s meaning","When a condition is uncommon, even a reasonably accurate test can produce many false positives relative to true positives. Interpretation depends on pretest probability as well as test performance.","▥","advanced"],
+      ["medicine","Randomization balances known and unknown factors","In a sufficiently large randomized trial, assigning treatment by chance tends to balance confounders between groups. It does not guarantee perfect balance in every finite sample.","⚖","advanced"],
+      ["medicine","Blinding can limit expectation effects","Masking participants, clinicians or assessors to treatment assignment can reduce some sources of bias. Which parties are blinded and whether masking succeeded should be reported.","◐","advanced"],
+      ["medicine","A surrogate endpoint is not always a patient benefit","A biomarker can change without reliably predicting how patients feel, function or survive. Surrogate outcomes need validation for the disease and intervention being studied.","⌁","advanced"],
+      ["medicine","Pharmacokinetics tracks a drug through the body","Absorption, distribution, metabolism and excretion shape drug concentrations over time. Pharmacokinetics describes exposure; pharmacodynamics describes biological effects.","↻","advanced"],
+      ["medicine","A therapeutic index compares benefit and harm ranges","The therapeutic index relates doses associated with toxic effects to those producing a desired effect. It is a simplified measure and does not replace individualized clinical monitoring.","⚖","advanced"],
+      ["physics","Symmetry can imply a conservation law","Noether’s theorem links continuous symmetries of a system’s action to conserved quantities. Time-translation symmetry corresponds to energy conservation in the relevant framework.","⇄","advanced"],
+      ["physics","The action principle summarizes possible motion","In classical mechanics, the realized path makes the action stationary under small allowed variations. This formulation can reproduce Newtonian equations and connect to quantum approaches.","∫","advanced"],
+      ["physics","Quantum uncertainty is not just measurement clumsiness","For incompatible observables such as position and momentum, quantum states obey a lower bound on the product of their standard deviations. The limit follows from the operators’ noncommutation.","Δ","advanced"],
+      ["physics","Entanglement does not enable faster-than-light messages","Entangled measurements show correlations that cannot be explained by local hidden-variable models, but the individual outcomes remain unpredictable and cannot carry a controllable signal faster than light.","⌁","advanced"],
+      ["physics","Decoherence explains why interference becomes hard to see","Interactions with an environment spread phase information into many degrees of freedom. This suppresses observable interference between alternatives, though it alone does not settle every interpretation of measurement.","◌","advanced"],
+      ["physics","A catalyst changes reaction speed, not equilibrium","A catalyst offers a pathway with a different activation barrier for forward and reverse reactions. It helps equilibrium be reached faster but does not shift the equilibrium constant.","⚗","advanced"],
+      ["physics","Temperature is related to energy distributions","In statistical mechanics, temperature describes how energy is distributed among accessible microscopic states. It is not simply a measure of the total energy in a system.","⌁","advanced"],
+      ["physics","Special relativity makes simultaneity frame-dependent","Observers moving relative to one another can disagree about whether distant events happened at the same time. The disagreement follows from the invariant speed of light and consistent spacetime transformations.","◷","advanced"],
+      ["physics","A blackbody spectrum revealed energy quantization","Planck’s successful model of thermal radiation introduced discrete energy exchanges. It helped launch quantum theory, even though the modern interpretation developed later.","✦","advanced"],
+      ["physics","Gauge symmetry constrains field theories","Gauge descriptions can use different mathematical representations for the same physical situation. Requiring local gauge invariance strongly constrains interactions in modern particle physics.","∮","advanced"],
+      ["biology","Allostery lets distant binding sites regulate a protein","When a molecule binds at one site, it can change a protein’s shape and activity at another site. This enables feedback and cooperative regulation in cells.","⌘","advanced"],
+      ["biology","Gene expression is controlled at many stages","Cells can regulate transcription, RNA processing, translation and protein stability. A gene’s DNA sequence alone does not determine when or how much protein is produced.","DNA","advanced"],
+      ["biology","Alternative splicing expands RNA possibilities","A single pre-mRNA can be spliced in different ways, combining selected exons into multiple mature RNAs. Which variants appear depends on cell type and regulatory context.","⌗","advanced"],
+      ["biology","Genetic drift is random change in allele frequency","In finite populations, chance sampling can alter how common a genetic variant is, even without a selective advantage. Drift is stronger in smaller effective populations.","↗","advanced"],
+      ["biology","Endosymbiosis explains key organelle ancestry","Mitochondria and chloroplasts have features consistent with descent from bacteria that became integrated into ancestral cells, including their own genomes and bacterial-like division.","◉","advanced"],
+      ["biology","Enzymes lower activation energy","Enzymes stabilize reaction pathways that require less activation energy, increasing reaction rates. They do not change the overall free-energy difference between reactants and products.","⚗","advanced"],
+      ["biology","Immune receptors create enormous diversity","Developing B and T cells generate receptor variety through gene-segment rearrangement and other mechanisms. This lets the adaptive immune system recognize many targets, with important safeguards against self-reactivity.","♧","advanced"],
+      ["biology","A microbiome association does not prove causation","Microbial communities can correlate with health or disease, but diet, medication and environment may affect both. Experiments and longitudinal evidence help test causal explanations.","▦","advanced"],
+      ["biology","Horizontal gene transfer moves genes between organisms","Some microbes acquire genetic material outside parent-to-offspring inheritance, including through transformation, transduction or conjugation. This can rapidly spread useful traits.","⇢","advanced"],
+      ["biology","Natural selection acts on heritable variation","Individuals with heritable traits that improve reproductive success in a particular environment tend to leave more descendants. Populations evolve; individuals do not evolve during their lifetimes.","↗","advanced"],
+      ["neuroscience","An action potential is a regenerative electrical event","When membrane depolarization crosses threshold, voltage-gated ion channels create a rapid, stereotyped change in membrane voltage. Refractory periods help limit immediate re-firing.","⚡","advanced"],
+      ["neuroscience","Myelin enables saltatory conduction","Insulating myelin reduces current leakage along axons, while action potentials are regenerated at nodes of Ranvier. The signal appears to jump between nodes and travels more efficiently.","⇢","advanced"],
+      ["neuroscience","Synaptic plasticity can change connection strength","Activity can produce lasting changes in how strongly one neuron influences another. Long-term potentiation is one experimentally studied form, not a complete explanation of memory.","⌁","advanced"],
+      ["neuroscience","Dopamine is not simply a pleasure chemical","Dopamine circuits contribute to learning, motivation, movement and prediction-error signaling. Its role varies by pathway and task, rather than mapping to a single feeling.","◎","advanced"],
+      ["neuroscience","The hippocampus supports episodic memory","Damage to hippocampal systems can impair forming new declarative memories, while many skills and older memories involve broader networks. Memory is distributed, not stored in one place.","◉","advanced"],
+      ["neuroscience","fMRI measures blood-oxygen changes indirectly","Functional MRI commonly tracks blood-oxygen-level-dependent signals. These are linked to neural activity through vascular responses and do not directly record individual neurons firing.","▥","advanced"],
+      ["neuroscience","Predictive processing is an influential framework","Some theories describe perception as combining incoming signals with predictions from prior models. The framework is actively debated, and specific predictions require empirical testing.","⌁","advanced"],
+      ["neuroscience","Neural inhibition is essential for computation","Inhibitory neurons shape timing, gain and selectivity in neural circuits. Inhibition is not merely an off switch; its effects depend on where and when it occurs.","⊖","advanced"],
+      ["neuroscience","Sleep stages have distinct patterns, not simple jobs","Non-REM and REM sleep differ in brain activity and physiology, and both recur through the night. Popular claims assigning one memory process to a single stage often oversimplify evidence.","◒","advanced"],
+      ["neuroscience","Plasticity depends on circuit and developmental context","Experience can alter neural connections, but the form and extent of change vary with age, brain region and kind of learning. Plasticity is not unlimited or automatically beneficial.","↻","advanced"],
+      ["statistics","A p-value is conditional on a model","A p-value is the probability, assuming a specified null model and its assumptions, of results at least as extreme as those observed. It is not the probability the null hypothesis is true.","p","advanced"],
+      ["statistics","A confidence interval describes a procedure’s coverage","A 95% confidence procedure would cover the fixed parameter in 95% of repeated valid samples. Once computed, the interval is not a 95% probability statement about that fixed parameter in frequentist statistics.","↔","advanced"],
+      ["statistics","Statistical power depends on design and effect size","Power is the probability a test rejects a specified null under a particular alternative. It rises with larger effects and samples, but also depends on noise, test choice and significance threshold.","▥","advanced"],
+      ["statistics","Multiple comparisons raise false-positive risk","Testing many hypotheses increases the chance of at least one false positive if each is judged at the same threshold. Preregistration or appropriate correction can address different parts of the problem.","×","advanced"],
+      ["statistics","Selection bias can distort a comparison","If inclusion depends on factors related to both exposure and outcome, the selected sample may create or hide an association. The direction of bias is not always predictable.","⌖","advanced"],
+      ["statistics","Regression to the mean is expected after extremes","When a measurement includes random variation, an unusually high or low result is likely to be closer to average on repeat. This alone does not show that an intervention worked.","↔","advanced"],
+      ["statistics","Simpson’s paradox depends on how data are grouped","A trend present within several subgroups can reverse when the groups are combined, often because group sizes differ. The grouping variable and causal structure need careful examination.","⇄","advanced"],
+      ["statistics","Random assignment and random sampling solve different problems","Random assignment helps support causal comparisons within a study. Random sampling helps make a sample representative of a target population; one does not guarantee the other.","⚖","advanced"],
+      ["statistics","Bayes’ theorem updates odds with evidence","Posterior odds equal prior odds multiplied by the likelihood ratio, given the model. The same evidence can lead to different posterior beliefs when prior probabilities differ.","P","advanced"],
+      ["statistics","A bootstrap estimates sampling uncertainty by resampling","The ordinary bootstrap repeatedly samples observations with replacement from the observed data. It can approximate uncertainty, but reliability depends on whether the sample represents the relevant data-generating process.","↻","advanced"],
+      ["chemistry","Chemical equilibrium is dynamic","At equilibrium, forward and reverse reaction rates are equal, so concentrations remain constant macroscopically. Molecules continue reacting microscopically.","⇄","advanced"],
+      ["chemistry","Gibbs free energy links spontaneity to conditions","At constant temperature and pressure, a negative change in Gibbs free energy indicates a thermodynamically favorable direction. It says nothing by itself about how fast a process occurs.","ΔG","advanced"],
+      ["chemistry","Buffers resist pH change within a range","A weak acid and its conjugate base can absorb added acid or base. Buffer capacity is limited, and effectiveness is greatest near the acid’s pKa.","pH","advanced"],
+      ["chemistry","Chirality can make molecules interact differently","A chiral molecule and its mirror image can bind differently to enzymes or receptors because biological structures are themselves three-dimensional and asymmetric.","◉","advanced"],
+      ["chemistry","Electronegativity describes attraction for shared electrons","Atoms in a bond do not always share electrons equally. Electronegativity differences help explain bond polarity, though bonding character exists on a continuum.","δ","advanced"],
+      ["chemistry","Oxidation and reduction track electron transfer","Oxidation is loss of electrons and reduction is gain. In redox reactions, the two occur together as electrons move between chemical species.","⇄","advanced"],
+      ["chemistry","Spectroscopy identifies interactions with radiation","Molecules absorb or emit particular energies associated with transitions between states. Spectral patterns can reveal composition and structure, with interpretation depending on the method.","≋","advanced"],
+      ["chemistry","Chemical potential drives matter between phases","Chemical potential measures how a system’s free energy changes when a small amount of a component is added. Differences help determine direction of diffusion and phase transfer.","μ","advanced"],
+      ["chemistry","Le Chatelier’s principle predicts a shifted equilibrium","Changing concentration, pressure or temperature can shift an equilibrium response. Temperature changes also alter the equilibrium constant; a catalyst does not.","⇄","advanced"],
+      ["chemistry","Reaction mechanisms explain observed rate laws","A mechanism proposes elementary steps that lead to products. Its rate law must be consistent with experiment; the balanced overall equation alone usually cannot determine the mechanism.","⚗","advanced"],
+      ["earthscience","Radiometric dating uses predictable isotope decay","An isotope’s half-life provides a clock when parent and daughter isotopes can be measured and the sample’s history is understood. Different systems date different timescales and materials.","½","advanced"],
+      ["earthscience","Seismic waves reveal Earth’s interior","P waves travel through solids and liquids, while S waves do not pass through liquids. Their paths and arrival times help infer boundaries and structure inside Earth.","⌁","advanced"],
+      ["earthscience","Isostasy describes gravitational balance of the crust","Crustal blocks tend toward buoyant balance over the denser mantle. Adding or removing ice, sediment or mountains can produce slow vertical adjustment.","↕","advanced"],
+      ["earthscience","Milankovitch cycles change the distribution of sunlight","Variations in orbital eccentricity, axial tilt and precession alter seasonal and latitudinal sunlight patterns over tens to hundreds of thousands of years. They pace ice-age cycles but are not the only climate influence.","☼","advanced"],
+      ["earthscience","El Niño and La Niña are phases of ENSO","The El Niño–Southern Oscillation couples tropical Pacific ocean temperatures with atmospheric circulation. Its phases influence global weather patterns but do not determine every local outcome.","≈","advanced"],
+      ["earthscience","Groundwater moves through connected pore spaces","Aquifers store and transmit water through pores or fractures. Their yield depends on permeability, recharge and geology, not simply how much water a rock can hold.","▽","advanced"],
+      ["earthscience","Carbon isotopes trace different processes","Carbon-12 and carbon-13 are stable isotopes; carbon-14 is radioactive. Their ratios can help investigate age, sources or biological processes when interpreted with suitable context.","C","advanced"],
+      ["earthscience","Subduction recycles oceanic crust","At convergent boundaries, denser oceanic lithosphere can sink beneath another plate. Water and melting processes above the slab contribute to volcanic arcs.","↘","advanced"],
+      ["earthscience","Permafrost stores frozen organic carbon","Cold soils can preserve carbon-rich material for long periods. Thaw can increase decomposition and release greenhouse gases, though local outcomes depend on water and ecosystem conditions.","❄","advanced"],
+      ["earthscience","The rock cycle has no single starting point","Igneous, sedimentary and metamorphic rocks can transform through melting, cooling, burial, pressure, weathering and erosion. The pathways operate over many timescales.","◇","advanced"],
+      ["economics","Elasticity measures responsiveness","Price elasticity of demand measures how quantity demanded responds proportionally to a price change. Its value depends on the market, time horizon and available substitutes.","ε","advanced"],
+      ["economics","Comparative advantage depends on opportunity cost","A person or country has comparative advantage in an activity when its opportunity cost is lower, even if another party is more productive at every task.","↔","advanced"],
+      ["economics","Externalities are costs or benefits outside a transaction","Pollution can impose costs on people not involved in a purchase; knowledge spillovers can benefit others. Policy tools may try to bring these effects into decisions.","⇢","advanced"],
+      ["economics","Adverse selection comes from hidden information before agreement","When one side knows more about relevant risk before a contract is made, the other side may attract a different mix of participants than expected.","⌖","advanced"],
+      ["economics","Moral hazard follows changes in incentives after agreement","When protection changes behavior or effort in ways another party cannot fully observe, risk-taking may change. The effect depends on incentives and monitoring.","⚖","advanced"],
+      ["economics","Nominal GDP and real GDP answer different questions","Nominal GDP uses current prices; real GDP adjusts for price changes to better track changes in production volume. Both rely on accounting choices and estimates.","$","advanced"],
+      ["economics","Marginal cost is the cost of one more unit","Marginal cost compares the change in total cost with the change in output. Firms often use it alongside marginal revenue when deciding whether to expand production.","Δ","advanced"],
+      ["economics","Monetary policy reaches the economy through several channels","Interest rates can affect borrowing, asset prices, exchange rates and expectations. These channels work with delays and differ across households and businesses.","↗","advanced"],
+      ["economics","Inflation expectations can influence price and wage decisions","If households and firms expect persistent inflation, their decisions may help sustain it. Expectations are only one influence among supply, demand and policy conditions.","◷","advanced"],
+      ["economics","Opportunity cost is the best forgone alternative","The full cost of a choice includes what the same resources could have produced in their next-best use. It is not necessarily the money paid.","⇄","advanced"],
+      ["computing","Big O describes growth, not exact runtime","Asymptotic notation compares how resource use scales with input size while abstracting constants and lower-order terms. Real performance also depends on hardware and implementation.","O(n)","advanced"],
+      ["computing","Hash tables trade collisions for fast lookup","A hash function maps keys to locations; distinct keys can collide. Collision strategies and resizing help maintain expected performance, but worst-case behavior can differ.","#","advanced"],
+      ["computing","Public-key cryptography uses related key pairs","A public key can be shared while its private counterpart is protected. Protocols combine cryptographic primitives carefully; a raw public-key operation alone is not a secure messaging system.","⌑","advanced"],
+      ["computing","TCP provides ordered reliable byte streams","TCP retransmits lost data and presents bytes in order, while congestion control adapts sending to network conditions. Applications still need to define their own message boundaries.","⇢","advanced"],
+      ["computing","Distributed systems trade consistency, availability and delay","During network partitions, a distributed service may have to choose which guarantees to preserve. The CAP theorem is about this trade-off, not a simple rule that systems can only have two permanent features.","⇄","advanced"],
+      ["computing","Cache invalidation is hard because copies can diverge","Caching speeds repeated access by storing copies, but updates make freshness and consistency difficult. Expiration, explicit invalidation and versioning each involve trade-offs.","↻","advanced"],
+      ["computing","Tracing garbage collection follows reachability","A tracing collector starts from roots and marks reachable objects, then reclaims unreachable memory. Pauses and memory overhead depend on the collector design.","⌁","advanced"],
+      ["computing","Vector clocks capture partial ordering","Vector clocks help distributed processes reason about causal order without a shared global clock. Concurrent events can remain incomparable.","⇄","advanced"],
+      ["computing","Static types can catch classes of mistakes before execution","A type checker verifies constraints on program expressions. Static typing can improve reliability, but it cannot prove every property or guarantee bug-free behavior.","✓","advanced"],
+      ["computing","Consensus is difficult when machines may fail","Distributed consensus protocols help replicas agree on a value despite delays and some failures, under explicit assumptions. No protocol works without limits on the failure model and timing.","◉","advanced"],
+      ["philosophy","The problem of induction asks why patterns should continue","Past regularities do not logically guarantee future ones. Science relies on inductive methods while studying why they work and where their limits may lie.","?","advanced"],
+      ["philosophy","Falsifiability is useful but not a complete test of science","A claim that risks being contradicted by evidence can be scientifically testable. Real research also evaluates measurement, auxiliary assumptions, replication and explanatory power.","⌕","advanced"],
+      ["philosophy","Consequentialism evaluates outcomes","Consequentialist theories judge actions partly or wholly by their consequences. Different versions disagree about which outcomes count and how they should be compared.","⇢","advanced"],
+      ["philosophy","Deontology emphasizes duties and constraints","Deontological approaches hold that some actions are required or forbidden independently of maximizing aggregate outcomes. Theories differ on how duties are grounded and balanced.","⚖","advanced"],
+      ["philosophy","The veil of ignorance tests principles of fairness","In Rawls’s thought experiment, people choose social principles without knowing their own future position. It is a method for reasoning, not a claim about a real historical agreement.","◐","advanced"],
+      ["philosophy","The mind–body problem asks how experience relates to matter","Physicalist, dualist and other theories offer different accounts of how conscious experience relates to brains and bodies. No single framing resolves every aspect of the debate.","◎","advanced"],
+      ["philosophy","Scientific realism treats successful theories as more than useful tools","Realists generally hold that well-supported theories aim to describe a mind-independent world, including some unobservable entities. Antirealists disagree about what success warrants believing.","⌁","advanced"],
+      ["philosophy","Fallibilism allows knowledge without certainty","A belief can be justified and useful while remaining open to correction. Fallibilism treats error as possible, not as proof that knowledge is impossible.","↻","advanced"],
+      ["philosophy","A thought experiment isolates assumptions","Imagined scenarios can test intuitions or reveal implications of a theory. Their force depends on whether the scenario represents the issue being discussed.","◇","advanced"],
+      ["philosophy","Bayesian epistemology models degrees of belief","Bayesian approaches represent uncertainty with probabilities and update beliefs using evidence. Choosing priors and likelihood models remains a substantive part of the reasoning.","P","advanced"]
     ];
 
     const detailsByTitle = {
@@ -797,13 +911,14 @@
     const detailBody = document.getElementById("detailBody");
     const themePicker = document.getElementById("themePicker");
     const themeColors = {
-      paper: "#f4f1ea", forest: "#e8eee6", ocean: "#e8f1f2",
-      midnight: "#141916", lavender: "#f0edf5"
+      paper: "#f4f1ea", forest: "#123b2b", ocean: "#07364c",
+      midnight: "#141916", lavender: "#432d5b"
     };
 
     function topicCards() {
       if (activeTopic === "saved") return feedOrder.filter(card => saved.has(card[1]));
       if (activeTopic === "all") return feedOrder;
+      if (activeTopic === "deep") return feedOrder.filter(card => card[4] === "advanced");
       return feedOrder.filter(card => card[0] === activeTopic);
     }
 
@@ -869,11 +984,12 @@
       const colors = palette[position % palette.length];
       const article = document.createElement("article");
       article.className = "card";
+      const level = card[4] === "advanced" ? '<span class="level">DEEP DIVE</span>' : "";
       article.innerHTML = `
         <div class="card-inner" style="--art:${colors[0]};--art-ink:${colors[1]}">
           <div class="card-art" aria-hidden="true">${icon}</div>
           <div class="card-copy">
-            <div class="eyebrow"><span class="eyebrow-dot"></span>${topics[topic]}</div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>${topics[topic]}${level}</div>
             <h1>${title}</h1>
             <p class="fact">${fact}</p>
             <div class="card-footer">
